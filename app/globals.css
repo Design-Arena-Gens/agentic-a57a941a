@@ -1,0 +1,123 @@
+:root{
+  --bg-start:#05060a; /* black */
+  --bg-end:#0a1630; /* deep navy */
+  --neon-green:#15ff99;
+  --neon-blue:#29b6ff;
+  --neon-cyan:#00e5ff;
+  --soft-white:#e6f1ff;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, Helvetica Neue, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+  background: radial-gradient(1200px 800px at 70% 40%, rgba(0,229,255,0.08), transparent 60%),
+              radial-gradient(800px 600px at 30% 60%, rgba(21,255,153,0.08), transparent 60%),
+              linear-gradient(160deg, var(--bg-start), var(--bg-end));
+  color: var(--soft-white);
+}
+
+.container{
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:32px;
+}
+
+.artboard{
+  width:1200px; /* 3:2 ratio */
+  height:800px;
+  position:relative;
+  border-radius:24px;
+  overflow:hidden;
+  background: linear-gradient(180deg, rgba(9,16,32,0.8), rgba(3,6,14,0.9));
+  box-shadow: 0 0 0 1px rgba(255,255,255,0.05) inset, 0 40px 120px rgba(0,0,0,0.6);
+}
+
+.title{
+  position:absolute; left:40px; top:28px;
+  font-weight:800; letter-spacing:0.2px; font-size:36px;
+  text-shadow:0 0 24px rgba(41,182,255,0.5), 0 0 16px rgba(21,255,153,0.35);
+}
+.subtitle{
+  position:absolute; left:40px; top:76px; opacity:0.85; font-weight:500;
+}
+
+.left{ position:absolute; left:40px; top:130px; bottom:40px; width:56%; display:flex; gap:28px; }
+.right{ position:absolute; right:30px; top:120px; bottom:40px; width:36%; display:flex; align-items:center; justify-content:center; }
+
+.glow{
+  position:absolute; inset:0; pointer-events:none; filter:blur(40px);
+}
+
+.badge{
+  display:inline-flex; gap:8px; align-items:center; padding:6px 12px; border-radius:999px; font-size:12px; letter-spacing:0.3px;
+  background: linear-gradient(180deg, rgba(0,229,255,0.12), rgba(21,255,153,0.12));
+  border:1px solid rgba(255,255,255,0.08);
+  box-shadow: 0 0 24px rgba(0,229,255,0.25), inset 0 0 12px rgba(21,255,153,0.12);
+}
+
+.download{
+  position:absolute; right:24px; top:24px; padding:10px 14px; border-radius:10px; font-weight:600; cursor:pointer;
+  background:linear-gradient(180deg, rgba(0,229,255,0.18), rgba(21,255,153,0.18));
+  color:var(--soft-white); border:1px solid rgba(255,255,255,0.12);
+}
+.download:hover{ filter:brightness(1.15)}
+
+/* Simple neon outline utility */
+.neon{
+  text-shadow: 0 0 12px rgba(0,229,255,0.5), 0 0 6px rgba(21,255,153,0.35);
+}
+
+/* phone */
+.phone{
+  width:360px; height:640px; border-radius:36px; position:relative; flex-shrink:0;
+  background:linear-gradient(180deg, #0c1428, #0a0f1f);
+  box-shadow: inset 0 0 0 2px rgba(255,255,255,0.06), 0 40px 80px rgba(0,0,0,0.6), 0 0 60px rgba(0,229,255,0.25);
+}
+.phone-notch{
+  position:absolute; left:50%; transform:translateX(-50%); top:8px; width:120px; height:18px; background:#0b1326; border-radius:0 0 14px 14px; box-shadow: inset 0 0 0 1px rgba(255,255,255,0.06)
+}
+.phone-screen{
+  position:absolute; inset:20px; border-radius:28px; overflow:hidden; background:linear-gradient(180deg, #0e1b36, #0a1123);
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,0.06);
+}
+
+.tabbar{ display:flex; gap:8px; padding:10px; background:rgba(0,0,0,0.25); border-bottom:1px solid rgba(255,255,255,0.08)}
+.tab{ padding:6px 8px; border-radius:8px; font-size:12px; border:1px solid rgba(255,255,255,0.08)}
+.tab.active{ background:linear-gradient(180deg, rgba(0,229,255,0.16), rgba(21,255,153,0.16)); box-shadow: 0 0 24px rgba(0,229,255,0.25)}
+
+.grid{ display:grid; grid-template-columns: 1.1fr 0.9fr; gap:10px; height:calc(100% - 44px); padding:10px}
+.card{ background:linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.02)); border:1px solid rgba(255,255,255,0.08); border-radius:12px; padding:10px; position:relative }
+.card-title{ font-size:12px; opacity:0.9; margin-bottom:8px }
+
+.flow{ position:relative; height:180px; border-radius:10px; overflow:hidden;}
+.node{ position:absolute; padding:6px 8px; border-radius:8px; font-size:11px; background:rgba(0,229,255,0.12); border:1px solid rgba(0,229,255,0.3)}
+.node.green{ background:rgba(21,255,153,0.12); border-color: rgba(21,255,153,0.3)}
+
+.live{
+  display:flex; flex-direction:column; gap:6px; height:180px; overflow:auto;
+}
+.agent{ display:flex; justify-content:space-between; padding:8px; background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.06); border-radius:8px; font-size:12px }
+
+.devices{ display:flex; gap:6px; flex-wrap:wrap }
+.device{ padding:6px 8px; border-radius:8px; border:1px solid rgba(255,255,255,0.08); font-size:11px; background:rgba(0,0,0,0.25)}
+
+.api{
+  position:absolute; right:10px; top:10px; width:120px; height:90px; border-radius:10px; padding:8px;
+  background:linear-gradient(180deg, rgba(41,182,255,0.12), rgba(21,255,153,0.12));
+  border:1px solid rgba(255,255,255,0.08);
+}
+.api h5{ margin:0 0 6px 0; font-size:11px }
+.api pre{ margin:0; font-size:9px; white-space:pre-wrap }
+
+.whatsapps{ display:flex; flex-direction:column; gap:24px; width:100%; align-items:center; }
+.wa-item{ display:flex; align-items:center; gap:14px }
+.wa-icon{ width:58px; height:58px; border-radius:50%; background: radial-gradient(circle at 30% 30%, #1aff8c, #00b357 60%, #007a3a 100%);
+  box-shadow: 0 0 24px rgba(21,255,153,0.5), 0 0 48px rgba(0,229,255,0.25);
+  display:grid; place-items:center; color:white; font-weight:900;}
+.wa-label{ font-weight:700; letter-spacing:0.3px }
+
+/* connecting lines */
+.canvas-lines{ position:absolute; inset:0; pointer-events:none }
